@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeChain Scanner - Wireframes</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 1cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            color: #333;
+        }
+        
+        .page {
+            page-break-after: always;
+            padding: 40px;
+            min-height: 100vh;
+        }
+        
+        h1 {
+            color: #dc2626;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: #dc2626;
+            font-size: 28px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 10px;
+        }
+        
+        .wireframe {
+            border: 3px solid #333;
+            background: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .navbar {
+            background: #1a1a1a;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 2px solid #dc2626;
+        }
+        
+        .logo {
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .search-box {
+            background: #333;
+            padding: 8px 15px;
+            border-radius: 5px;
+            width: 200px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #fee2e2, #fef2f2);
+            border: 2px solid #dc2626;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            color: #dc2626;
+            font-weight: bold;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .content-box {
+            background: white;
+            border: 2px dashed #999;
+            padding: 15px;
+            min-height: 150px;
+            border-radius: 5px;
+        }
+        
+        .content-box h3 {
+            color: #dc2626;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .list-item {
+            background: #f3f4f6;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 3px solid #dc2626;
+            font-size: 12px;
+        }
+        
+        .graph-placeholder {
+            background: linear-gradient(135deg, #1a1a1a, #2d0a0a);
+            border: 2px solid #dc2626;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc2626;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        
+        .filter-section {
+            background: #fef2f2;
+            border: 2px solid #dc2626;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .filter-button {
+            background: #dc2626;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin: 5px;
+            display: inline-block;
+            font-size: 11px;
+        }
+        
+        .heatmap {
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(220, 38, 38, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(220, 38, 38, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 50% 70%, rgba(220, 38, 38, 0.5) 0%, transparent 45%),
+                #1a1a1a;
+            border: 2px solid #dc2626;
+            height: 250px;
+            border-radius: 8px;
+        }
+        
+        .table-wireframe {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table-wireframe th {
+            background: #dc2626;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+        }
+        
+        .table-wireframe td {
+            background: #f9f9f9;
+            padding: 8px;
+            border: 1px solid #ddd;
+            font-size: 11px;
+        }
+        
+        .annotation {
+            position: absolute;
+            background: #fef2f2;
+            border: 2px solid #dc2626;
+            padding: 5px 10px;
+            font-size: 10px;
+            color: #dc2626;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Network Overview -->
+    <div class="page">
+        <h1>VeChain Scanner Wireframes</h1>
+        <h2>Page 1: Network Overview (Homepage)</h2>
+        
+        <div class="wireframe">
+            <!-- Navbar -->
+            <div class="navbar">
+                <div class="logo">V VeChain Scanner</div>
+                <div class="nav-links">
+                    <span>Network Overview</span>
+                    <span>Transaction Flows</span>
+                    <span>Search</span>
+                    <span>Activity Hotspots</span>
+                    <span>DEX Analytics</span>
+                </div>
+                <div class="search-box">Search transactions...</div>
+            </div>
+            
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-label">Latest Block</div>
+                    <div class="stat-value">18,547,392</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Active Wallets</div>
+                    <div class="stat-value">45,892</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Block Time</div>
+                    <div class="stat-value">10.0s</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">VET Volume</div>
+                    <div class="stat-value">24.5M</div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="two-column">
+                <div class="content-box">
+                    <h3>Latest Transactions</h3>
+                    <div class="list-item">TX: 0x1a2b3c... | From: 0xabc... | To: 0x123... | Value: 1,250 VET</div>
+                    <div class="list-item">TX: 0x2b3c4d... | From: 0xdef... | To: 0x456... | Value: 45 VET</div>
+                    <div class="list-item">TX: 0x3c4d5e... | From: 0x789... | To: 0xabc... | Value: 890 VET</div>
+                    <div class="list-item">TX: 0x4d5e6f... | From: 0x012... | To: 0x678... | Value: 0.5 VET</div>
+                    <div class="list-item">TX: 0x5e6f7g... | From: 0x345... | To: 0x901... | Value: 2,500 VET</div>
+                </div>
+                
+                <div>
+                    <div class="content-box" style="min-height: 100px; margin-bottom: 10px;">
+                        <h3>Transaction Filters</h3>
+                        <div class="filter-button">Nano</div>
+                        <div class="filter-button">Small</div>
+                        <div class="filter-button">Mid</div>
+                        <div class="filter-button">Large</div>
+                    </div>
+                    
+                    <div class="content-box" style="min-height: 100px; margin-bottom: 10px;">
+                        <h3>VET Movement</h3>
+                        <div class="stat-label">24h Volume: 24.5M VET</div>
+                        <div class="stat-label">Avg Size: 1,245 VET</div>
+                    </div>
+                    
+                    <div class="content-box" style="min-height: 80px;">
+                        <h3>Active Wallets</h3>
+                        <div class="list-item">0x1a2b...3c4d - 1,543 tx</div>
+                        <div class="list-item">0x5e6f...7g8h - 892 tx</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Transaction Flows -->
+    <div class="page">
+        <h2>Page 2: Transaction Flows</h2>
+        
+        <div class="wireframe">
+            <div class="navbar">
+                <div class="logo">V VeChain Scanner</div>
+                <div class="nav-links">
+                    <span>Network Overview</span>
+                    <span style="color: #dc2626;">Transaction Flows</span>
+                    <span>Search</span>
+                    <span>Activity Hotspots</span>
+                    <span>DEX Analytics</span>
+                </div>
+                <div class="search-box">Search transactions...</div>
+            </div>
+            
+            <!-- Filter Controls -->
+            <div class="filter-section">
+                <strong>Filters:</strong>
+                <div class="filter-button">All Types</div>
+                <div class="filter-button">Transfers</div>
+                <div class="filter-button">DEX Trades</div>
+                <div class="filter-button">Large (>10K)</div>
+                <div class="filter-button">All Bridges</div>
+            </div>
+            
+            <div class="two-column" style="margin-top: 20px;">
+                <div>
+                    <div class="content-box">
+                        <h3>Network Graph Visualization</h3>
+                    </div>
+                    <div class="graph-placeholder">
+                        [Interactive Network Graph]<br>
+                        Nodes: Wallets & Contracts<br>
+                        Edges: Transaction Flows
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <h3>Flow Analytics Panel</h3>
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #dc2626;">Top Flows:</strong>
+                        <div class="list-item">Exchange A → Wallet Pool: 2.5M VET (1,234 tx)</div>
+                        <div class="list-item">DEX Contract → LP: 1.8M VET (892 tx)</div>
+                        <div class="list-item">Bridge → CEX: 1.2M VET (456 tx)</div>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #dc2626;">Most Active:</strong>
+                        <div class="list-item">Exchanges: 3,456 tx ████████░░</div>
+                        <div class="list-item">DEX Contracts: 2,891 tx ███████░░░</div>
+                        <div class="list-item">NFT Platforms: 1,234 tx ████░░░░░░</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Search & Transaction Details -->
+    <div class="page">
+        <h2>Page 3: Search & Transaction Details</h2>
+        
+        <div class="wireframe">
+            <div class="navbar">
+                <div class="logo">V VeChain Scanner</div>
+                <div class="nav-links">
+                    <span>Network Overview</span>
+                    <span>Transaction Flows</span>
+                    <span style="color: #dc2626;">Search</span>
+                    <span>Activity Hotspots</span>
+                    <span>DEX Analytics</span>
+                </div>
+                <div class="search-box">Search transactions...</div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="filter-section">
+                <input type="text" placeholder="Search by transaction hash, wallet address, block number..." 
+                       style="width: 60%; padding: 12px; border: 2px solid #dc2626; border-radius: 5px;">
+                <div class="filter-button">All</div>
+                <div class="filter-button">Transaction</div>
+                <div class="filter-button">Wallet</div>
+                <div class="filter-button">Block</div>
+            </div>
+            
+            <div class="two-column" style="margin-top: 20px;">
+                <div class="content-box">
+                    <h3>Search Results (10 results)</h3>
+                    <div class="list-item">
+                        <strong>TX:</strong> 0x1a2b3c4d5e6f...<br>
+                        <strong>From:</strong> 0xabc...def → <strong>To:</strong> 0x123...456<br>
+                        <strong>Value:</strong> 1,250.5 VET | <strong>Block:</strong> #15,847,392 | 2 mins ago
+                    </div>
+                    <div class="list-item">
+                        <strong>TX:</strong> 0x2b3c4d5e6f7g...<br>
+                        <strong>From:</strong> 0xdef...abc → <strong>To:</strong> 0x456...789<br>
+                        <strong>Value:</strong> 45.2 VET | <strong>Block:</strong> #15,847,389 | 5 mins ago
+                    </div>
+                    <div class="list-item">
+                        <strong>TX:</strong> 0x3c4d5e6f7g8h...<br>
+                        <strong>From:</strong> 0x789...012 → <strong>To:</strong> 0xabc...def<br>
+                        <strong>Value:</strong> 890.0 VET | <strong>Block:</strong> #15,847,385 | 8 mins ago
+                    </div>
+                    <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 12px;">
+                        Click transaction to view details →
+                    </p>
+                </div>
+                
+                <div class="content-box">
+                    <h3>Transaction Details</h3>
+                    <div style="background: #f3f4f6; padding: 10px; margin: 8px 0; border-left: 3px solid #dc2626;">
+                        <strong>Transaction ID:</strong><br>
+                        <span style="font-size: 10px;">0x1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p</span>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 10px; margin: 8px 0; border-left: 3px solid #dc2626;">
+                        <strong>Time:</strong> 2 mins ago<br>
+                        <span style="font-size: 10px;">Dec 4, 2025, 14:32:15 UTC</span>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 10px; margin: 8px 0; border-left: 3px solid #dc2626;">
+                        <strong>Block Height:</strong> #15,847,392
+                    </div>
+                    <div style="background: #fee2e2; padding: 10px; margin: 8px 0; border: 2px solid #dc2626;">
+                        <strong>Gas:</strong> 21,000<br>
+                        <strong>Value:</strong> 1,250.5 VET
+                    </div>
+                    <div style="background: #f3f4f6; padding: 10px; margin: 8px 0; border-left: 3px solid #dc2626;">
+                        <strong>Origin:</strong><br>
+                        <span style="font-size: 10px;">0xabc...def</span>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 10px; margin: 8px 0; border-left: 3px solid #dc2626;">
+                        <strong>Recipient:</strong><br>
+                        <span style="font-size: 10px;">0x123...456</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Activity Hotspots -->
+    <div class="page">
+        <h2>Page 4: Activity Hotspots</h2>
+        
+        <div class="wireframe">
+            <div class="navbar">
+                <div class="logo">V VeChain Scanner</div>
+                <div class="nav-links">
+                    <span>Network Overview</span>
+                    <span>Transaction Flows</span>
+                    <span>Search</span>
+                    <span style="color: #dc2626;">Activity Hotspots</span>
+                    <span>DEX Analytics</span>
+                </div>
+                <div class="search-box">Search transactions...</div>
+            </div>
+            
+            <div class="two-column">
+                <div>
+                    <!-- Wallet Clusters -->
+                    <div class="content-box" style="margin-bottom: 15px;">
+                        <h3>Wallet Clusters</h3>
+                        <div class="stats-row" style="grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                            <div class="stat-box">
+                                <div class="stat-label">Exchange Cluster A</div>
+                                <div style="font-size: 14px; margin: 5px 0;">1,248 wallets</div>
+                                <div style="font-size: 12px; color: #dc2626;">45.2M VET</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">DeFi Protocol Group</div>
+                                <div style="font-size: 14px; margin: 5px 0;">892 wallets</div>
+                                <div style="font-size: 12px; color: #dc2626;">28.5M VET</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">NFT Marketplace</div>
+                                <div style="font-size: 14px; margin: 5px 0;">654 wallets</div>
+                                <div style="font-size: 12px; color: #dc2626;">12.8M VET</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Bridge Network</div>
+                                <div style="font-size: 14px; margin: 5px 0;">432 wallets</div>
+                                <div style="font-size: 12px; color: #dc2626;">8.9M VET</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotspot Map -->
+                    <div class="content-box">
+                        <h3>Hotspot Map View</h3>
+                    </div>
+                    <div class="heatmap"></div>
+                </div>
+                
+                <!-- Analytics Panel -->
+                <div class="content-box">
+                    <h3>Hotspot Analytics Panel</h3>
+                    
+                    <div style="background: #fee2e2; padding: 15px; margin: 10px 0; border: 2px solid #dc2626; border-radius: 5px;">
+                        <strong>Live Transactions</strong><br>
+                        <div class="stat-value">12,847</div>
+                        <span style="font-size: 11px; color: #059669;">+156/min</span>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #dc2626;">Top Activity Zones:</strong>
+                        <div class="list-item">#1 Zone 1 - Exchange Hub<br>2,847 tx | +23.5%</div>
+                        <div class="list-item">#2 Zone 3 - DeFi Center<br>2,234 tx | +18.2%</div>
+                        <div class="list-item">#3 Zone 2 - Trading Hub<br>1,892 tx | +12.8%</div>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #dc2626;">Activity Distribution:</strong>
+                        <div class="list-item">Exchanges: 35% ███████░░░</div>
+                        <div class="list-item">DeFi Protocols: 28% ██████░░░░</div>
+                        <div class="list-item">NFT Markets: 22% █████░░░░░</div>
+                        <div class="list-item">Other: 15% ████░░░░░░</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: DEX Analytics -->
+    <div class="page">
+        <h2>Page 5: DEX Analytics</h2>
+        
+        <div class="wireframe">
+            <div class="navbar">
+                <div class="logo">V VeChain Scanner</div>
+                <div class="nav-links">
+                    <span>Network Overview</span>
+                    <span>Transaction Flows</span>
+                    <span>Search</span>
+                    <span>Activity Hotspots</span>
+                    <span style="color: #dc2626;">DEX Analytics</span>
+                </div>
+                <div class="search-box">Search transactions...</div>
+            </div>
+            
+            <!-- DEX Overview -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-label">Total DEX Volume (24h)</div>
+                    <div class="stat-value">142.5M</div>
+                    <div style="font-size: 11px; color: #059669;">+12.3%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Active Traders</div>
+                    <div class="stat-value">18,432</div>
+                    <div style="font-size: 11px; color: #059669;">+8.5%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Transactions</div>
+                    <div class="stat-value">45,892</div>
+                    <div style="font-size: 11px; color: #059669;">+15.2%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Avg Trade Size</div>
+                    <div class="stat-value">3,105</div>
+                    <div style="font-size: 11px; color: #dc2626;">-2.1%</div>
+                </div>
+            </div>
+            
+            <div class="two-column" style="margin-top: 20px;">
+                <!-- DEX Comparison -->
+                <div class="content-box">
+                    <h3>DEX Comparison</h3>
+                    <table class="table-wireframe">
+                        <thead>
+                            <tr>
+                                <th>DEX</th>
+                                <th>Volume</th>
+                                <th>Users</th>
+                                <th>Trades</th>
+                                <th>TVL</th>
+                                <th>Share</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>VeChainSwap</strong></td>
+                                <td>65.2M VET</td>
+                                <td>8,234</td>
+                                <td>18,432</td>
+                                <td>245M</td>
+                                <td>45.8%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>VeXchange</strong></td>
+                                <td>42.8M VET</td>
+                                <td>5,892</td>
+                                <td>12,845</td>
+                                <td>178M</td>
+                                <td>30.1%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ThorSwap</strong></td>
+                                <td>23.4M VET</td>
+                                <td>3,124</td>
+                                <td>8,234</td>
+                                <td>95M</td>
+                                <td>16.4%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>VeChainDEX</strong></td>
+                                <td>11.1M VET</td>
+                                <td>1,182</td>
+                                <td>6,381</td>
+                                <td>42M</td>
+                                <td>7.8%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Top Trading Pairs -->
+                <div class="content-box">
+                    <h3>Top Trading Pairs</h3>
+                    <div class="list-item">
+                        <strong>#1 VET/VTHO</strong> - VeChainSwap<br>
+                        Volume: 42.5M | Trades: 8,234 | <span style="color: #059669;">+5.8%</span>
+                    </div>
+                    <div class="list-item">
+                        <strong>#2 VET/USDT</strong> - VeXchange<br>
+                        Volume: 38.2M | Trades: 6,892 | <span style="color: #059669;">+3.2%</span>
+                    </div>
+                    <div class="list-item">
+                        <strong>#3 VTHO/USDT</strong> - VeChainSwap<br>
+                        Volume: 24.8M | Trades: 5,234 | <span style="color: #059669;">+7.5%</span>
+                    </div>
+                    <div class="list-item">
+                        <strong>#4 VET/ETH</strong> - ThorSwap<br>
+                        Volume: 18.3M | Trades: 3,456 | <span style="color: #dc2626;">-1.2%</span>
+                    </div>
+                    <div class="list-item">
+                        <strong>#5 SHA/VET</strong> - VeChainDEX<br>
+                        Volume: 12.7M | Trades: 2,891 | <span style="color: #059669;">+12.3%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DEX Detail View -->
+            <div class="content-box" style="margin-top: 20px;">
+                <h3>DEX Detail View - VeChainSwap</h3>
+                <div class="three-column">
+                    <div>
+                        <div style="background: #fee2e2; padding: 10px; border: 2px solid #dc2626; border-radius: 5px;">
+                            <strong>24h Volume</strong><br>
+                            <span style="font-size: 20px; color: #dc2626;">65.2M VET</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="background: #fee2e2; padding: 10px; border: 2px solid #dc2626; border-radius: 5px;">
+                            <strong>TVL</strong><br>
+                            <span style="font-size: 20px; color: #dc2626;">245M VET</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="background: #fee2e2; padding: 10px; border: 2px solid #dc2626; border-radius: 5px;">
+                            <strong>Trading Fee</strong><br>
+                            <span style="font-size: 20px; color: #dc2626;">0.3%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

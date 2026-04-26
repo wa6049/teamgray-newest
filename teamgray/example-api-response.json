@@ -1,0 +1,74 @@
+{
+  "success": true,
+  "count": 3,
+  "format": "formatted",
+  "data": [
+    {
+      "id": "0xa1b2c3d4e5f6...",
+      "hash": "0xa1b2c3d4e5f6...",
+      "sender": "0x3b0...8669",
+      "destination": "0xd33...6917",
+      "senderFull": "0x3b0dca943ac74e8767a4321abbf921abc6008669",
+      "destinationFull": "0xd33acea161894e5085221c9d267701c578c06917",
+      "value": "0x8ac7230489e80000",
+      "gas": 21000,
+      "size": 130,
+      "blockNumber": 18500123,
+      "blockTimestamp": 1737835200,
+      "blockID": "0x...",
+      "clauses": [
+        {
+          "to": "0xd33acea161894e5085221c9d267701c578c06917",
+          "value": "0x8ac7230489e80000",
+          "data": "0x"
+        }
+      ],
+      "chainTag": 74
+    },
+    {
+      "id": "0x9f8e7d6c5b4a...",
+      "hash": "0x9f8e7d6c5b4a...",
+      "sender": "0x45f...2c68",
+      "destination": "0x966...53b2",
+      "senderFull": "0x45f2ad5c7d052e2d359992e0e0b2e4c994e22c68",
+      "destinationFull": "0x966320ad2f687ecbc700913a32918638db2e53b2",
+      "value": "0x16345785d8a0000",
+      "gas": 25000,
+      "size": 145,
+      "blockNumber": 18500124,
+      "blockTimestamp": 1737835210,
+      "blockID": "0x...",
+      "clauses": [
+        {
+          "to": "0x966320ad2f687ecbc700913a32918638db2e53b2",
+          "value": "0x16345785d8a0000",
+          "data": "0x"
+        }
+      ],
+      "chainTag": 74
+    },
+    {
+      "id": "0x1a2b3c4d5e6f...",
+      "hash": "0x1a2b3c4d5e6f...",
+      "sender": "0x5fd...85e0",
+      "destination": "0x7af...92d1",
+      "senderFull": "0x5fd9eba0bf2a6aca9f0fab642093f117619b85e0",
+      "destinationFull": "0x7af4bc08e3d16f2a8b5c94e7a3201f6d8e9a92d1",
+      "value": "0xde0b6b3a7640000",
+      "gas": 21500,
+      "size": 138,
+      "blockNumber": 18500125,
+      "blockTimestamp": 1737835220,
+      "blockID": "0x...",
+      "clauses": [
+        {
+          "to": "0x7af4bc08e3d16f2a8b5c94e7a3201f6d8e9a92d1",
+          "value": "0xde0b6b3a7640000",
+          "data": "0x"
+        }
+      ],
+      "chainTag": 74
+    }
+  ],
+  "timestamp": "2026-01-25T21:15:30.000Z"
+}

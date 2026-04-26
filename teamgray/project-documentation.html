@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeChain Scanner - Project Documentation</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .page {
+            page-break-after: always;
+            padding: 40px;
+            min-height: 100vh;
+        }
+        
+        .cover-page {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0a0a 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .cover-page h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            color: #dc2626;
+            text-shadow: 0 4px 20px rgba(220, 38, 38, 0.5);
+        }
+        
+        .cover-page .subtitle {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #f3f4f6;
+        }
+        
+        .cover-page .logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(220, 38, 38, 0.4);
+        }
+        
+        .cover-page .metadata {
+            margin-top: 60px;
+            font-size: 18px;
+            color: #9ca3af;
+        }
+        
+        h2 {
+            color: #dc2626;
+            font-size: 36px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #dc2626;
+        }
+        
+        h3 {
+            color: #991b1b;
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+            border: 2px solid #dc2626;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .feature-card h4 {
+            color: #dc2626;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tech-badge {
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2d0a0a 100%);
+            border: 3px solid #dc2626;
+            border-radius: 10px;
+            height: 300px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc2626;
+            font-size: 18px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .screenshot-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed #dc2626;
+            border-radius: 5px;
+        }
+        
+        .code-block {
+            background: #1f1f1f;
+            color: #f3f4f6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #dc2626;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2d0a0a 100%);
+            border: 2px solid #dc2626;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-card .number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #dc2626;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .label {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+        
+        .architecture-diagram {
+            background: white;
+            border: 2px solid #dc2626;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .diagram-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+            border: 2px solid #dc2626;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #991b1b;
+        }
+        
+        .arrow {
+            text-align: center;
+            color: #dc2626;
+            font-size: 24px;
+            margin: 5px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #dc2626;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #dc2626;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background: #fef2f2;
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            right: 40px;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Cover Page -->
+    <div class="page cover-page">
+        <div class="logo">V</div>
+        <h1>VeChain Scanner</h1>
+        <div class="subtitle">Modern Blockchain Explorer & Analytics Platform</div>
+        <p style="max-width: 600px; font-size: 18px; line-height: 1.8;">
+            A comprehensive, real-time blockchain scanner for the VeChain network, 
+            featuring advanced analytics, transaction tracking, and DEX monitoring.
+        </p>
+        <div class="metadata">
+            <p>Project Documentation</p>
+            <p>Version 1.0 | December 2025</p>
+            <p>Built with Next.js 14, TypeScript & Tailwind CSS</p>
+        </div>
+    </div>
+
+    <!-- Page 2: Project Overview -->
+    <div class="page">
+        <h2>Project Overview</h2>
+        
+        <h3>Executive Summary</h3>
+        <p>
+            VeChain Scanner is a state-of-the-art blockchain explorer designed specifically for the VeChain network. 
+            Inspired by popular scanners like Solscan and Etherscan, this platform provides real-time insights into 
+            blockchain activity, transaction flows, and decentralized exchange (DEX) analytics.
+        </p>
+        
+        <h3>Key Objectives</h3>
+        <ul>
+            <li>Provide real-time visibility into VeChain network activity</li>
+            <li>Enable users to track transactions, wallets, and blocks efficiently</li>
+            <li>Visualize transaction flows and network patterns</li>
+            <li>Monitor DEX activity and trading pairs</li>
+            <li>Deliver a modern, intuitive user experience</li>
+        </ul>
+        
+        <h3>Project Statistics</h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">5</div>
+                <div class="label">Major Pages</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">15+</div>
+                <div class="label">Components</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">100%</div>
+                <div class="label">TypeScript</div>
+            </div>
+        </div>
+        
+        <h3>Target Users</h3>
+        <ul>
+            <li><strong>Investors:</strong> Track wallet activity and token movements</li>
+            <li><strong>Developers:</strong> Debug transactions and monitor smart contracts</li>
+            <li><strong>Traders:</strong> Analyze DEX activity and trading patterns</li>
+            <li><strong>Researchers:</strong> Study network behavior and trends</li>
+        </ul>
+    </div>
+
+    <!-- Page 3: Core Features -->
+    <div class="page">
+        <h2>Core Features & Capabilities</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>🌐 Network Overview</h4>
+                <p>Real-time network statistics, latest blocks, and transaction monitoring with auto-refresh every 5 seconds.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>🔄 Transaction Flows</h4>
+                <p>Interactive network graph visualization showing transaction flows between wallets and contracts.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>🔍 Advanced Search</h4>
+                <p>Search by transaction hash, wallet address, or block number with detailed transaction views.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>🗺️ Activity Hotspots</h4>
+                <p>Heatmap visualization of network activity with wallet clustering and analytics.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>📊 DEX Analytics</h4>
+                <p>Comprehensive DEX monitoring with trading pairs, volume tracking, and comparison tools.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>⚡ Real-Time Updates</h4>
+                <p>Live data streaming with automatic polling and WebSocket support for instant updates.</p>
+            </div>
+        </div>
+        
+        <h3>Transaction Management</h3>
+        <ul>
+            <li>View detailed transaction information (gas, clauses, values)</li>
+            <li>Filter transactions by size (Nano, Small, Mid, Large)</li>
+            <li>Time-based filtering (24h, 1 week, 1 month, all time)</li>
+            <li>Interactive transaction cards with clickable elements</li>
+            <li>Transaction confirmation tracking</li>
+        </ul>
+        
+        <div class="screenshot-placeholder">
+            Network Overview Dashboard Screenshot
+        </div>
+    </div>
+
+    <!-- Page 4: Technical Architecture -->
+    <div class="page">
+        <h2>Technical Architecture</h2>
+        
+        <h3>Technology Stack</h3>
+        <div class="tech-stack">
+            <span class="tech-badge">Next.js 14</span>
+            <span class="tech-badge">TypeScript</span>
+            <span class="tech-badge">Tailwind CSS</span>
+            <span class="tech-badge">React 18</span>
+            <span class="tech-badge">Axios</span>
+            <span class="tech-badge">Recharts</span>
+            <span class="tech-badge">Lucide Icons</span>
+        </div>
+        
+        <h3>System Architecture</h3>
+        <div class="architecture-diagram">
+            <div class="diagram-box">Frontend (Next.js + React)</div>
+            <div class="arrow">↓</div>
+            <div class="diagram-box">API Layer (Axios + Custom Hooks)</div>
+            <div class="arrow">↓</div>
+            <div class="diagram-box">VeChain Node API (mainnet.veblocks.net)</div>
+            <div class="arrow">↓</div>
+            <div class="diagram-box">Blockchain Data (Blocks, Transactions, Transfers)</div>
+        </div>
+        
+        <h3>Key Technical Features</h3>
+        <ul>
+            <li><strong>Server-Side Rendering:</strong> Next.js App Router for optimal performance</li>
+            <li><strong>Client-Side State Management:</strong> React hooks for real-time updates</li>
+            <li><strong>API Integration:</strong> Direct connection to VeChain mainnet node</li>
+            <li><strong>Error Handling:</strong> Graceful fallback to mock data when API unavailable</li>
+            <li><strong>Responsive Design:</strong> Mobile-first approach with Tailwind CSS</li>
+            <li><strong>Type Safety:</strong> Full TypeScript implementation</li>
+        </ul>
+        
+        <h3>Data Flow</h3>
+        <div class="code-block">
+// Polling mechanism for real-time updates
+useEffect(() => {
+  const fetchTransactions = async () => {
+    const txs = await getRecentTransactions(10)
+    setTransactions(txs)
+  }
+  
+  fetchTransactions()
+  const interval = setInterval(fetchTransactions, 5000)
+  return () => clearInterval(interval)
+}, [])
+        </div>
+    </div>
+
+    <!-- Page 5: Pages & Components -->
+    <div class="page">
+        <h2>Application Pages</h2>
+        
+        <h3>1. Network Overview (Homepage)</h3>
+        <p>The main dashboard displays critical network metrics and recent transactions.</p>
+        <ul>
+            <li>Latest block number and network stats</li>
+            <li>Active wallet count and VET volume</li>
+            <li>Live transaction feed with auto-refresh</li>
+            <li>Transaction size filters and time range selection</li>
+            <li>VET movement volume tracking</li>
+        </ul>
+        
+        <div class="screenshot-placeholder">
+            Transaction List Component
+        </div>
+        
+        <h3>2. Transaction Flows</h3>
+        <p>Interactive visualization of transaction patterns across the network.</p>
+        <ul>
+            <li>Network graph with node-based visualization</li>
+            <li>Filter controls (type, value, bridges, CEX wallets)</li>
+            <li>Flow analytics panel with top flows</li>
+            <li>Most active panels (Exchanges, DEX, NFT)</li>
+        </ul>
+        
+        <h3>3. Search & Transaction Details</h3>
+        <p>Powerful search functionality with comprehensive transaction information.</p>
+        <ul>
+            <li>Search by transaction hash, address, or block number</li>
+            <li>Detailed transaction view with gas information</li>
+            <li>Origin and recipient addresses</li>
+            <li>Block height and confirmation status</li>
+            <li>Transaction size and timestamp</li>
+        </ul>
+    </div>
+
+    <!-- Page 6: Advanced Features -->
+    <div class="page">
+        <h2>Advanced Features</h2>
+        
+        <h3>4. Activity Hotspots</h3>
+        <p>Identify and analyze high-activity areas in the VeChain network.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Description</th>
+                    <th>Benefit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Wallet Clusters</td>
+                    <td>Group related wallets by activity</td>
+                    <td>Identify patterns and behaviors</td>
+                </tr>
+                <tr>
+                    <td>Hotspot Map</td>
+                    <td>Heatmap visualization</td>
+                    <td>Visual activity concentration</td>
+                </tr>
+                <tr>
+                    <td>Analytics Panel</td>
+                    <td>Real-time statistics</td>
+                    <td>Track network health</td>
+                </tr>
+                <tr>
+                    <td>Activity Distribution</td>
+                    <td>Percentage breakdowns</td>
+                    <td>Understand network usage</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>5. DEX Analytics</h3>
+        <p>Comprehensive decentralized exchange monitoring and analysis.</p>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>DEX Overview</h4>
+                <p>24h volume, active traders, total transactions, and average trade size across all DEXs.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>DEX Comparison</h4>
+                <p>Side-by-side comparison of VeChainSwap, VeXchange, ThorSwap, and VeChainDEX.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>Trading Pairs</h4>
+                <p>Top performing pairs with volume, trades, and price information.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>Detail View</h4>
+                <p>Per-DEX analysis with charts, recent trades, and fee structures.</p>
+            </div>
+        </div>
+        
+        <div class="screenshot-placeholder">
+            DEX Analytics Dashboard
+        </div>
+    </div>
+
+    <!-- Page 7: Implementation Details -->
+    <div class="page">
+        <h2>Implementation Details</h2>
+        
+        <h3>Component Structure</h3>
+        <div class="code-block">
+wireframe/
+├── app/
+│   ├── page.tsx              # Network Overview
+│   ├── flows/page.tsx        # Transaction Flows
+│   ├── search/page.tsx       # Search Page
+│   ├── hotspots/page.tsx     # Activity Hotspots
+│   ├── dex/page.tsx          # DEX Analytics
+│   └── layout.tsx            # Root Layout
+├── components/
+│   ├── Navbar.tsx
+│   ├── TransactionList.tsx
+│   ├── TransactionDetail.tsx
+│   ├── NetworkGraph.tsx
+│   ├── FlowAnalytics.tsx
+│   ├── WalletClusters.tsx
+│   └── DEXOverview.tsx
+├── lib/
+│   ├── vechain-api.ts        # API integration
+│   ├── config.ts             # Configuration
+│   ├── utils.ts              # Helper functions
+│   └── mock-data.ts          # Fallback data
+└── package.json
+        </div>
+        
+        <h3>API Integration</h3>
+        <ul>
+            <li><strong>Base URL:</strong> https://mainnet.veblocks.net</li>
+            <li><strong>Endpoints:</strong> /blocks, /transactions, /accounts, /logs/transfer</li>
+            <li><strong>Polling Intervals:</strong> 5s (transactions), 10s (blocks), 30s (stats)</li>
+            <li><strong>Error Handling:</strong> Automatic fallback to mock data</li>
+        </ul>
+        
+        <h3>Styling Approach</h3>
+        <ul>
+            <li>Dark theme with red accent (#dc2626)</li>
+            <li>Gradient backgrounds and hover effects</li>
+            <li>Responsive grid layouts</li>
+            <li>Custom animations and transitions</li>
+            <li>Tailwind utility classes for consistency</li>
+        </ul>
+        
+        <h3>Performance Optimizations</h3>
+        <ul>
+            <li>React.memo() for expensive components</li>
+            <li>Debounced search inputs</li>
+            <li>Lazy loading for charts and graphs</li>
+            <li>Efficient polling with cleanup</li>
+            <li>Optimized re-renders with proper dependencies</li>
+        </ul>
+    </div>
+
+    <!-- Page 8: Deployment & Future Roadmap -->
+    <div class="page">
+        <h2>Deployment & Future Roadmap</h2>
+        
+        <h3>Running the Application</h3>
+        <div class="code-block">
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+        </div>
+        
+        <h3>Environment Configuration</h3>
+        <ul>
+            <li>Node.js 18+ required</li>
+            <li>No API keys needed for basic functionality</li>
+            <li>CORS handling built-in</li>
+            <li>Automatic fallback to mock data</li>
+        </ul>
+        
+        <h3>Future Enhancements</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Priority</th>
+                    <th>Timeline</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>WebSocket Support</td>
+                    <td>High</td>
+                    <td>Q1 2026</td>
+                </tr>
+                <tr>
+                    <td>Historical Charts</td>
+                    <td>High</td>
+                    <td>Q1 2026</td>
+                </tr>
+                <tr>
+                    <td>Wallet Tracking</td>
+                    <td>Medium</td>
+                    <td>Q2 2026</td>
+                </tr>
+                <tr>
+                    <td>Smart Contract Verification</td>
+                    <td>Medium</td>
+                    <td>Q2 2026</td>
+                </tr>
+                <tr>
+                    <td>Mobile App</td>
+                    <td>Low</td>
+                    <td>Q3 2026</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Conclusion</h3>
+        <p>
+            VeChain Scanner represents a modern approach to blockchain exploration, combining real-time data 
+            with intuitive visualization and comprehensive analytics. Built with cutting-edge web technologies, 
+            it provides users with powerful tools to understand and interact with the VeChain network.
+        </p>
+        
+        <p>
+            The modular architecture ensures easy maintenance and scalability, while the fallback mechanisms 
+            guarantee reliability even when external services are unavailable. With continued development, 
+            VeChain Scanner will become an essential tool for the VeChain community.
+        </p>
+        
+        <h3>Contact & Resources</h3>
+        <ul>
+            <li><strong>GitHub:</strong> github.com/vechain-scanner</li>
+            <li><strong>Website:</strong> http://localhost:3000</li>
+            <li><strong>Documentation:</strong> README.md</li>
+            <li><strong>VeChain Network:</strong> https://explore.vechain.org</li>
+        </ul>
+        
+        <div style="margin-top: 60px; text-align: center; color: #dc2626; font-size: 24px; font-weight: bold;">
+            End of Documentation
+        </div>
+    </div>
+    
+    <div class="footer">VeChain Scanner Documentation v1.0</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+// ─── Supabase swap fetching WITH PAGINATION (7d / 30d) ───────────────────────
+// previous=true fetches the PRIOR window (e.g. days 30–60 ago for a 30d range)
+async function fetchSwapsFromDB(
+  dexName:        string | null,
+  range:          TimeRange,
+  pairAddresses?: string[],
+  previous?:      boolean,
+): Promise<DbSwap[]> {
+  const windowSecs = secondsForRange(range)
+  const now        = Date.now()
+
+  const cutoff  = new Date(now - windowSecs * (previous ? 2 : 1) * 1000).toISOString()
+  const ceiling = previous
+    ? new Date(now - windowSecs * 1000).toISOString()
+    : undefined
+
+  const allRows: DbSwap[] = []
+  const BATCH   = 1000
+  let   from    = 0
+
+  while (true) {
+    let query = supabase
+      .from('dex_swaps')
+      .select('tx_hash,pair_address,dex_name,token_in_symbol,token_out_symbol,amount_in,amount_out,trader_address,block_number,timestamp')
+      .gte('timestamp', cutoff)
+      .order('timestamp', { ascending: false })
+      .range(from, from + BATCH - 1)
+
+    if (ceiling)                                   query = query.lt('timestamp', ceiling)
+    if (dexName)                                   query = query.eq('dex_name', dexName)
+    if (pairAddresses && pairAddresses.length > 0) query = query.in('pair_address', pairAddresses)
+
+    const { data, error } = await query
+    if (error) { console.error('[dex-service] Supabase fetchSwapsFromDB error:', error.message); break }
+    if (!data || data.length === 0) break
+
+    allRows.push(...(data as DbSwap[]))
+    if (data.length < BATCH) break
+    from += BATCH
+  }
+
+  return allRows
+}

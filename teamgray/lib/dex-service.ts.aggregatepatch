@@ -1,0 +1,12 @@
+function aggregateDbSwaps(swaps: DbSwap[]) {
+  let totalVolume = 0
+  const pairs     = new Set<string>()
+  for (const s of swaps) {
+    totalVolume += dbSwapVolumeApprox(s)
+    // Use unique pairs as the "activity" metric instead of trader_address
+    // because on VeChain all swaps go through router contracts, so
+    // trader_address is always the router (~7 unique addresses), not real users
+    if (s.pair_address) pairs.add(s.pair_address.toLowerCase())
+  }
+  return { totalVolume, activeTraders: pairs.size, totalTransactions: swaps.length }
+}
